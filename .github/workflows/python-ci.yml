@@ -1,28 +1,28 @@
 name: Python CI
 
 on:
-  push:
-    branches: [main]
-  pull_request: 
- jobs:
-   lint-and-scan:
+   push:
+     branches: [main]
+   pull_request: 
+  jobs:
+    lint-and-scan:
        runs-on: ubuntu-latest
        steps:
-           - uses: actions/checkout@v4
+            - uses: actions/checkout@v4
     
-           - uses: actions/setup-python@v5
-             with:
-                python-version: "3.12"
+            - uses: actions/setup-python@v5
+              with:
+                 python-version: "3.12"
                 
-           - name: install tools
-             runs: pip install ruff bandit
+            - name: install tools
+              runs: pip install ruff bandit
               
-           - name: check syntax
-             runs: python -m py_compile scanner_advisor.py
+            - name: check syntax
+              runs: python -m py_compile scanner_advisor.py
 
-           - name: Lint
-             runs: ruff check .
+            - name: Lint
+              runs: ruff check .
 
-           - name: Security scan
-             runs: bandit -r . -ll
+            - name: Security scan
+              runs: bandit -r . -ll
       
